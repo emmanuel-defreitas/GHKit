@@ -2,6 +2,9 @@ import Foundation
 import GHKitCore
 
 extension IssuesAPI {
+    /// The client for the signed-in user's own issue types and fields, which need account access rather than `repo`.
+    private var account: GitHubClient { client.scoped(to: .userIssueSettings) }
+
     // MARK: Events
 
     /// Every issue and pull request event in a repository, newest first. `GET /repos/{owner}/{repo}/issues/events`
@@ -289,26 +292,26 @@ extension IssuesAPI {
 
     /// The signed-in user's issue types. Classic and OAuth tokens need the `read:user` scope. `GET /user/issue-types`
     public func types() async throws(GitHubError) -> [IssueType] {
-        try await client.value(GitHubRequest(.get, "/user/issue-types"))
+        try await account.value(GitHubRequest(.get, "/user/issue-types"))
     }
 
     /// Adds an issue type to the signed-in user's account. Classic and OAuth tokens need the `user` scope. `POST /user/issue-types`
     @discardableResult
     public func createType(_ type: IssueTypeInput) async throws(GitHubError) -> IssueType {
-        try await client.value(GitHubRequest(.post, "/user/issue-types", body: type))
+        try await account.value(GitHubRequest(.post, "/user/issue-types", body: type))
     }
 
     /// Replaces the settings of one of the signed-in user's issue types. Classic and OAuth tokens need the `user` scope.
     /// `PUT /user/issue-types/{issue_type_id}`
     @discardableResult
     public func updateType(id: Int, _ type: IssueTypeInput) async throws(GitHubError) -> IssueType {
-        try await client.value(GitHubRequest(.put, "/user/issue-types/\(id)", body: type))
+        try await account.value(GitHubRequest(.put, "/user/issue-types/\(id)", body: type))
     }
 
     /// Deletes one of the signed-in user's issue types. Classic and OAuth tokens need the `user` scope.
     /// `DELETE /user/issue-types/{issue_type_id}`
     public func deleteType(id: Int) async throws(GitHubError) {
-        try await client.value(GitHubRequest<Void>(.delete, "/user/issue-types/\(id)"))
+        try await account.value(GitHubRequest<Void>(.delete, "/user/issue-types/\(id)"))
     }
 
     // MARK: Issue fields
@@ -337,27 +340,27 @@ extension IssuesAPI {
 
     /// The signed-in user's custom issue fields. Classic and OAuth tokens need the `read:user` scope. `GET /user/issue-fields`
     public func fields() async throws(GitHubError) -> [IssueField] {
-        try await client.value(GitHubRequest(.get, "/user/issue-fields"))
+        try await account.value(GitHubRequest(.get, "/user/issue-fields"))
     }
 
     /// Adds a custom issue field to the signed-in user's account. Classic and OAuth tokens need the `user` scope.
     /// `POST /user/issue-fields`
     @discardableResult
     public func createField(_ field: NewIssueField) async throws(GitHubError) -> IssueField {
-        try await client.value(GitHubRequest(.post, "/user/issue-fields", body: field))
+        try await account.value(GitHubRequest(.post, "/user/issue-fields", body: field))
     }
 
     /// Changes one of the signed-in user's issue fields. Classic and OAuth tokens need the `user` scope.
     /// `PATCH /user/issue-fields/{issue_field_id}`
     @discardableResult
     public func updateField(id: Int, _ changes: IssueFieldUpdate) async throws(GitHubError) -> IssueField {
-        try await client.value(GitHubRequest(.patch, "/user/issue-fields/\(id)", body: changes))
+        try await account.value(GitHubRequest(.patch, "/user/issue-fields/\(id)", body: changes))
     }
 
     /// Deletes one of the signed-in user's issue fields. Classic and OAuth tokens need the `user` scope.
     /// `DELETE /user/issue-fields/{issue_field_id}`
     public func deleteField(id: Int) async throws(GitHubError) {
-        try await client.value(GitHubRequest<Void>(.delete, "/user/issue-fields/\(id)"))
+        try await account.value(GitHubRequest<Void>(.delete, "/user/issue-fields/\(id)"))
     }
 
     // MARK: Planning statuses

@@ -288,6 +288,30 @@ struct IssueDetailsTests {
         #expect(transport.requests[2].jsonBody == ["name": "Urgency", "visibility": "all"])
     }
 
+    @Test func userTypesAndFieldsUseTheAccountCredential() async throws {
+        let transport = MockTransport { request, _ in
+            switch request.httpMethod {
+            case "DELETE": .noContent()
+            case "GET": .json("[]")
+            default: request.path.contains("issue-types") ? .fixture("issue-type") : .fixture("issue-field")
+            }
+        }
+        let routed = RoutedAuthenticator(
+            default: .token("main"), domains: [.issues: .token("issues"), .userIssueSettings: .token("account")])
+        let issues = makeClient(transport, authenticator: routed).issues
+        _ = try await issues.types()
+        _ = try await issues.createType(IssueTypeInput(name: "Epic"))
+        _ = try await issues.updateType(id: 4, IssueTypeInput(name: "Epic"))
+        try await issues.deleteType(id: 4)
+        _ = try await issues.fields()
+        _ = try await issues.createField(NewIssueField(name: "Team", dataType: .text))
+        _ = try await issues.updateField(id: 512, IssueFieldUpdate(name: "Squad"))
+        try await issues.deleteField(id: 512)
+        _ = try await issues.types(in: "acme")
+        let tokens = transport.requests.compactMap { $0.value(forHTTPHeaderField: "Authorization") }
+        #expect(tokens == Array(repeating: "Bearer account", count: 8) + ["Bearer issues"])
+    }
+
     @Test func planningStatuses() async throws {
         let transport = MockTransport(.fixture("planning-status-items"))
         let statuses = try await makeClient(transport).issues.planningStatuses("octocat", "Hello-World")
