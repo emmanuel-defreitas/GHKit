@@ -62,6 +62,15 @@ struct DomainAccessTests {
         #expect(GitHubDomain.issues.access(.write).scopeList == [.repo])
     }
 
+    @Test func actionsSecretsAskForSecretsAndEnvironments() {
+        let read = GitHubDomain.actionsSecrets.access(.read)
+        #expect(read.scopeList == [.repo])
+        #expect(read.permissions.map(\.description) == ["environments=read", "metadata=read", "secrets=read"])
+        let write = GitHubDomain.actionsSecrets.access(.write)
+        #expect(write.scopeList == [.repo])
+        #expect(write.permissions.map(\.description) == ["environments=write", "metadata=read", "secrets=write"])
+    }
+
     @Test func broaderScopesCoverNarrowerOnes() {
         let access = GitHubAccess(scopes: [.readOrg, .readProject, .publicRepo])
         #expect(access.missingScopes(granted: [.adminOrg, .project, .repo]).isEmpty)
