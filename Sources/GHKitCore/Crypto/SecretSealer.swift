@@ -11,8 +11,10 @@ import Foundation
 /// which never leaves GitHub. Each call uses a fresh ephemeral key, so sealing the same value twice gives
 /// different results.
 ///
-///     let key = try await github.actions.secretsPublicKey("octocat", "hello-world")
+///     let path = "/repos/octocat/hello-world/actions/secrets"
+///     let key = try await github.value(GitHubRequest<SecretsPublicKey>(.get, "\(path)/public-key"))
 ///     let secret = try SecretSealer.encrypt("hunter2", with: key)
+///     _ = try await github.send(GitHubRequest<Void>(.put, "\(path)/API_TOKEN", body: secret))
 public enum SecretSealer {
     /// The bytes a sealed box adds to the plaintext: the ephemeral public key and the Poly1305 tag.
     public static let overhead = 48
@@ -27,6 +29,8 @@ public enum SecretSealer {
     }
 
     /// A secret value sealed to a repository's, environment's, or organization's public key, ready to send.
+    ///
+    /// GitHub limits a secret to 48 KB, which this doesn't check.
     public static func encrypt(_ value: String, with key: SecretsPublicKey) throws(GitHubError) -> EncryptedSecret {
         guard let publicKey = Data(base64Encoded: key.key) else {
             throw .invalidRequest("The secrets public key `\(key.keyID)` isn't valid base64.")

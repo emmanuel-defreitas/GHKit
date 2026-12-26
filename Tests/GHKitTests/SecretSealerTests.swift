@@ -132,6 +132,8 @@ struct SecretSealerTests {
         #expect(example.keyID == "012345678912345678")
         #expect(throws: GitHubError.self) { try SecretSealer.encrypt("x", with: example) }
         #expect(throws: GitHubError.self) { try SecretSealer.encrypt("x", with: SecretsPublicKey(keyID: "1", key: "not base64!")) }
+        // An all-zero key gives the same shared secret whatever the ephemeral key, so anyone could open the box.
+        #expect(throws: GitHubError.self) { try SecretSealer.seal(Data("x".utf8), to: Data(count: 32)) }
     }
 
     static func hex(_ text: String) -> [UInt8] {
