@@ -237,6 +237,90 @@ struct IssueDetailsTests {
             ])
     }
 
+    @Test func userTypes() async throws {
+        let transport = MockTransport { request, _ in
+            switch request.httpMethod {
+            case "DELETE": .noContent()
+            case "GET": .fixture("issue-type-items")
+            default: .fixture("issue-type")
+            }
+        }
+        let issues = makeClient(transport).issues
+        let types = try await issues.types()
+        #expect(types.map(\.name) == ["Task", "Bug"])
+        _ = try await issues.createType(IssueTypeInput(name: "Epic", description: "Big work", color: .green))
+        _ = try await issues.updateType(id: 4, IssueTypeInput(name: "Epic", isEnabled: false))
+        try await issues.deleteType(id: 4)
+        #expect(
+            transport.requests.map(\.route) == [
+                "GET /user/issue-types", "POST /user/issue-types", "PUT /user/issue-types/4", "DELETE /user/issue-types/4",
+            ])
+        #expect(transport.requests[1].jsonBody == ["name": "Epic", "is_enabled": true, "description": "Big work", "color": "green"])
+        #expect(transport.requests[2].jsonBody == ["name": "Epic", "is_enabled": false])
+    }
+
+    @Test func userFields() async throws {
+        let transport = MockTransport { request, _ in
+            switch request.httpMethod {
+            case "DELETE": .noContent()
+            case "GET": .fixture("issue-field-items")
+            default: .fixture("issue-field")
+            }
+        }
+        let issues = makeClient(transport).issues
+        let fields = try await issues.fields()
+        #expect(fields.map(\.dataType) == [.text, .singleSelect, .multiSelect])
+        _ = try await issues.createField(
+            NewIssueField(
+                name: "Priority", dataType: .singleSelect, visibility: .restricted,
+                options: [IssueFieldOptionInput(name: "High", color: .red, priority: 1)]))
+        _ = try await issues.updateField(id: 512, IssueFieldUpdate(name: "Urgency", visibility: .all))
+        try await issues.deleteField(id: 512)
+        #expect(
+            transport.requests.map(\.route) == [
+                "GET /user/issue-fields", "POST /user/issue-fields", "PATCH /user/issue-fields/512", "DELETE /user/issue-fields/512",
+            ])
+        #expect(
+            transport.requests[1].jsonBody == [
+                "name": "Priority", "data_type": "single_select", "visibility": "restricted",
+                "options": [["name": "High", "color": "red", "priority": 1]],
+            ])
+        #expect(transport.requests[2].jsonBody == ["name": "Urgency", "visibility": "all"])
+    }
+
+    @Test func userTypesAndFieldsUseTheAccountCredential() async throws {
+        let transport = MockTransport { request, _ in
+            switch request.httpMethod {
+            case "DELETE": .noContent()
+            case "GET": .json("[]")
+            default: request.path.contains("issue-types") ? .fixture("issue-type") : .fixture("issue-field")
+            }
+        }
+        let routed = RoutedAuthenticator(
+            default: .token("main"), domains: [.issues: .token("issues"), .userIssueSettings: .token("account")])
+        let issues = makeClient(transport, authenticator: routed).issues
+        _ = try await issues.types()
+        _ = try await issues.createType(IssueTypeInput(name: "Epic"))
+        _ = try await issues.updateType(id: 4, IssueTypeInput(name: "Epic"))
+        try await issues.deleteType(id: 4)
+        _ = try await issues.fields()
+        _ = try await issues.createField(NewIssueField(name: "Team", dataType: .text))
+        _ = try await issues.updateField(id: 512, IssueFieldUpdate(name: "Squad"))
+        try await issues.deleteField(id: 512)
+        _ = try await issues.types(in: "acme")
+        let tokens = transport.requests.compactMap { $0.value(forHTTPHeaderField: "Authorization") }
+        #expect(tokens == Array(repeating: "Bearer account", count: 8) + ["Bearer issues"])
+    }
+
+    @Test func planningStatuses() async throws {
+        let transport = MockTransport(.fixture("planning-status-items"))
+        let statuses = try await makeClient(transport).issues.planningStatuses("octocat", "Hello-World")
+        #expect(transport.requests.map(\.route) == ["GET /repos/octocat/Hello-World/planning-statuses"])
+        #expect(statuses.map(\.id) == [2, 3, 4, 8, 5, 6, 7])
+        #expect(statuses[2].name == "In progress")
+        #expect(statuses.map(\.category) == [.backlog, .planned, .started, .started, .completed, .notPlanned, .duplicate])
+    }
+
     // MARK: Suggestions and artifacts
 
     @Test func suggestions() async throws {
