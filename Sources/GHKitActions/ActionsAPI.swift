@@ -2,7 +2,7 @@ import Foundation
 import GHKitCore
 
 extension GitHubClient {
-    /// GitHub Actions: workflows, runs, jobs, logs, and artifacts.
+    /// GitHub Actions: workflows, runs, jobs, logs, artifacts, and secrets.
     public var actions: ActionsAPI { ActionsAPI(client: scoped(to: .actions)) }
 }
 

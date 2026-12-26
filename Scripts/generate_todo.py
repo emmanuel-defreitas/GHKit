@@ -437,6 +437,17 @@ DONE = {
     "actions/review-pending-deployments-for-run": "`actions.reviewPendingDeployments(ofRun:in:_:environmentIDs:state:comment:)`",
     "actions/review-custom-gates-for-run": "`actions.reviewDeploymentProtectionRule(ofRun:in:_:environment:state:comment:)`",
     "actions/list-concurrency-groups-for-workflow-run": "`actions.concurrencyGroups(ofRun:in:_:perPage:)`",
+    # Actions: repository and environment secrets (milestone 4)
+    "actions/list-repo-secrets": "`actions.secrets(_:_:perPage:)`",
+    "actions/get-repo-secret": "`actions.secret(_:in:_:)`",
+    "actions/get-repo-public-key": "`actions.secretsPublicKey(_:_:)`",
+    "actions/create-or-update-repo-secret": "`actions.setSecret(_:to:in:_:)`",
+    "actions/delete-repo-secret": "`actions.deleteSecret(_:in:_:)`",
+    "actions/list-environment-secrets": "`actions.secrets(ofEnvironment:in:_:perPage:)`",
+    "actions/get-environment-secret": "`actions.secret(_:ofEnvironment:in:_:)`",
+    "actions/get-environment-public-key": "`actions.secretsPublicKey(ofEnvironment:in:_:)`",
+    "actions/create-or-update-environment-secret": "`actions.setSecret(_:to:ofEnvironment:in:_:)`",
+    "actions/delete-environment-secret": "`actions.deleteSecret(_:ofEnvironment:in:_:)`",
     # Checks (milestone 4)
     "checks/create": "`checks.createRun(_:in:_:)`",
     "checks/get": "`checks.run(id:in:_:)`",

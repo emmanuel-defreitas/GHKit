@@ -4,7 +4,7 @@ Tracks every GitHub REST endpoint, plus the GraphQL-only features GHKit wraps. G
 
 **Legend:** ✅ done · 🚧 in progress · ⬜ to do · — nothing left to do · ~~struck~~ deprecated by GitHub
 
-**REST progress:** 664 of 1307 endpoints (50%); 664 of the 1269 GitHub hasn't deprecated (52%)
+**REST progress:** 674 of 1307 endpoints (51%); 674 of the 1269 GitHub hasn't deprecated (53%)
 
 ## Milestones
 
@@ -72,7 +72,7 @@ Totals leave out endpoints GitHub deprecated and ones deferred to another milest
 | [pulls](#pulls) | M3 | 35 | 41 |  | 🚧 |
 | [reactions](#reactions) | M3 | 15 | 15 |  | ✅ |
 | [search](#search) | M3 | 7 | 7 |  | ✅ |
-| [actions](#actions) | M4 | 36 | 200 |  | 🚧 |
+| [actions](#actions) | M4 | 46 | 200 |  | 🚧 |
 | [agent-automations](#agent-automations) | M4 | 0 | 20 |  | ⬜ |
 | [agent-merge](#agent-merge) | M4 | 0 | 3 |  | ⬜ |
 | [agent-tasks](#agent-tasks) | M4 | 0 | 5 |  | ⬜ |
@@ -894,7 +894,7 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 
 ### actions
 
-36/200 done · milestone M4
+46/200 done · milestone M4
 
 - [ ] `GET /enterprises/{enterprise}/actions/cache/retention-limit` — Get GitHub Actions cache retention limit for an enterprise
 - [ ] `PUT /enterprises/{enterprise}/actions/cache/retention-limit` — Set GitHub Actions cache retention limit for an enterprise
@@ -1069,11 +1069,11 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 - [x] ✅ `POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun` — Re-run a workflow → `actions.rerun(id:in:_:failedJobsOnly:debugLogging:)`
 - [x] ✅ `POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs` — Re-run failed jobs from a workflow run → `actions.rerun(id:in:_:failedJobsOnly:debugLogging:)` with `failedJobsOnly: true`
 - [x] ✅ `GET /repos/{owner}/{repo}/actions/runs/{run_id}/timing` — Get workflow run usage → `actions.runUsage(id:in:_:)`
-- [ ] `GET /repos/{owner}/{repo}/actions/secrets` — List repository secrets
-- [ ] `GET /repos/{owner}/{repo}/actions/secrets/public-key` — Get a repository public key
-- [ ] `GET /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Get a repository secret
-- [ ] `PUT /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Create or update a repository secret
-- [ ] `DELETE /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Delete a repository secret
+- [x] ✅ `GET /repos/{owner}/{repo}/actions/secrets` — List repository secrets → `actions.secrets(_:_:perPage:)`
+- [x] ✅ `GET /repos/{owner}/{repo}/actions/secrets/public-key` — Get a repository public key → `actions.secretsPublicKey(_:_:)`
+- [x] ✅ `GET /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Get a repository secret → `actions.secret(_:in:_:)`
+- [x] ✅ `PUT /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Create or update a repository secret → `actions.setSecret(_:to:in:_:)`
+- [x] ✅ `DELETE /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Delete a repository secret → `actions.deleteSecret(_:in:_:)`
 - [ ] `GET /repos/{owner}/{repo}/actions/variables` — List repository variables
 - [ ] `POST /repos/{owner}/{repo}/actions/variables` — Create a repository variable
 - [ ] `GET /repos/{owner}/{repo}/actions/variables/{name}` — Get a repository variable
@@ -1086,11 +1086,11 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 - [x] ✅ `PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable` — Enable a workflow → `actions.enableWorkflow(_:in:_:)`
 - [x] ✅ `GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs` — List workflow runs for a workflow → `actions.runs(of:in:_:matching:perPage:)`
 - [x] ✅ `GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/timing` — Get workflow usage → `actions.workflowUsage(_:in:_:)`
-- [ ] `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets` — List environment secrets
-- [ ] `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key` — Get an environment public key
-- [ ] `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Get an environment secret
-- [ ] `PUT /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Create or update an environment secret
-- [ ] `DELETE /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Delete an environment secret
+- [x] ✅ `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets` — List environment secrets → `actions.secrets(ofEnvironment:in:_:perPage:)`
+- [x] ✅ `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key` — Get an environment public key → `actions.secretsPublicKey(ofEnvironment:in:_:)`
+- [x] ✅ `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Get an environment secret → `actions.secret(_:ofEnvironment:in:_:)`
+- [x] ✅ `PUT /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Create or update an environment secret → `actions.setSecret(_:to:ofEnvironment:in:_:)`
+- [x] ✅ `DELETE /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Delete an environment secret → `actions.deleteSecret(_:ofEnvironment:in:_:)`
 - [ ] `GET /repos/{owner}/{repo}/environments/{environment_name}/variables` — List environment variables
 - [ ] `POST /repos/{owner}/{repo}/environments/{environment_name}/variables` — Create an environment variable
 - [ ] `GET /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}` — Get an environment variable

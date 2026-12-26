@@ -11,10 +11,11 @@ import Foundation
 /// which never leaves GitHub. Each call uses a fresh ephemeral key, so sealing the same value twice gives
 /// different results.
 ///
-///     let path = "/repos/octocat/hello-world/actions/secrets"
-///     let key = try await github.value(GitHubRequest<SecretsPublicKey>(.get, "\(path)/public-key"))
+///     let key = try await github.actions.secretsPublicKey("octocat", "Hello-World")
 ///     let secret = try SecretSealer.encrypt("hunter2", with: key)
-///     _ = try await github.send(GitHubRequest<Void>(.put, "\(path)/API_TOKEN", body: secret))
+///     try await github.actions.setSecret("API_TOKEN", to: secret, in: "octocat", "Hello-World")
+///
+/// To do all three steps in one call, pass `setSecret` the plain value instead.
 public enum SecretSealer {
     /// The bytes a sealed box adds to the plaintext: the ephemeral public key and the Poly1305 tag.
     public static let overhead = 48

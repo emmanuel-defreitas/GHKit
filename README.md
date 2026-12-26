@@ -101,7 +101,7 @@ targets: [
 | `GHKitSearch` | `github.search`. |
 | `GHKitApps` | `github.apps`: GitHub App and OAuth app management. |
 | `GHKitMeta` | `github.meta`: service information, licenses, `.gitignore` templates, codes of conduct, emojis, Markdown rendering. |
-| `GHKitActions` | `github.actions`: GitHub Actions workflows, runs, jobs, logs, artifacts, and deployment reviews. |
+| `GHKitActions` | `github.actions`: GitHub Actions workflows, runs, jobs, logs, artifacts, deployment reviews, and secrets. |
 | `GHKitChecks` | `github.checks`: check runs, annotations, and check suites. |
 | `GHKitUI` | `GitHubSession`, `GitHubSignInView`, `DeviceCodeView`, and the `\.gitHubClient` environment value. |
 | `GHKitMCP` | `GitHubToolbox`: GitHub tools for a Model Context Protocol server. Adds the [MCP Swift SDK](https://github.com/modelcontextprotocol/swift-sdk). |

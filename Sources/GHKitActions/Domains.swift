@@ -11,4 +11,14 @@ extension GitHubDomain {
         read: GitHubAccess(scopes: [.repo], permissions: [.init("metadata", .read), .init("actions", .read)]),
         write: GitHubAccess(permissions: [.init("actions", .write), .init("deployments", .write)])
     )
+
+    /// Repository and environment secrets.
+    ///
+    /// Separate from `actions` because most apps that work with workflows and runs don't need to manage secrets.
+    /// Repository secrets need the `secrets` permission, and environment secrets need `environments`.
+    public static let actionsSecrets = GitHubDomain(
+        "actions_secrets",
+        read: GitHubAccess(scopes: [.repo], permissions: [.init("metadata", .read), .init("secrets", .read), .init("environments", .read)]),
+        write: GitHubAccess(permissions: [.init("secrets", .write), .init("environments", .write)])
+    )
 }
