@@ -6,6 +6,23 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-27
+
+### Added
+
+- `SecretSealer` in `GHKitCore`: seals a value to a `SecretsPublicKey` as a libsodium sealed box and returns an
+  `EncryptedSecret`, with no third-party dependency.
+- Repository and environment secrets in `GHKitActions`: list, get, set, and delete secrets, and read the public key.
+  `setSecret` with a plain value encrypts it with `SecretSealer`; with an `EncryptedSecret` it only sends it.
+  `GitHubDomain.actionsSecrets` declares the access these endpoints need.
+- Planning statuses for a repository, and issue types and fields for the signed-in user, in `GHKitIssues`.
+  `GitHubDomain.userIssueSettings` declares the account access the user endpoints need.
+- The `restricted` issue field visibility.
+
+### Changed
+
+- `TODO.md` is regenerated from GitHub's current OpenAPI description.
+
 ## [0.6.0] - 2026-11-16
 
 ### Added
@@ -209,7 +226,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 - Redirects to another host, such as asset downloads, no longer carry the `Authorization` header.
 
-[Unreleased]: https://github.com/emmanuel-defreitas/GHKit/compare/0.6.0...next
+[Unreleased]: https://github.com/emmanuel-defreitas/GHKit/compare/0.7.0...next
+[0.7.0]: https://github.com/emmanuel-defreitas/GHKit/compare/0.6.0...0.7.0
 [0.6.0]: https://github.com/emmanuel-defreitas/GHKit/compare/0.5.0...0.6.0
 [0.5.0]: https://github.com/emmanuel-defreitas/GHKit/compare/0.4.0...0.5.0
 [0.4.0]: https://github.com/emmanuel-defreitas/GHKit/compare/0.3.0...0.4.0
