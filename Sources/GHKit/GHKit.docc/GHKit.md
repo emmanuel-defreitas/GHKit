@@ -123,6 +123,7 @@ GHKit has no UI. For an observable sign-in session and ready-made SwiftUI views,
 - ``NewIssueField``
 - ``IssueFieldValue``
 - ``NewIssueFieldValue``
+- ``PlanningStatus``
 - ``IssueSuggestion``
 - ``IssueArtifact``
 - ``IssueArtifactHistory``
@@ -250,6 +251,13 @@ GHKit has no UI. For an observable sign-in session and ready-made SwiftUI views,
 - ``CheckConclusion``
 - ``PullRequestReference``
 - ``SimpleCommit``
+
+### Secrets
+
+- ``ActionsSecret``
+- ``SecretSealer``
+- ``SecretsPublicKey``
+- ``EncryptedSecret``
 
 ### Paging through lists
 

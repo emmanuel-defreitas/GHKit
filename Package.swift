@@ -47,7 +47,7 @@ let package = Package(
         .library(name: "GHKitApps", targets: ["GHKitApps"]),
         // Service information, licenses, .gitignore templates, codes of conduct, emojis, Markdown rendering.
         .library(name: "GHKitMeta", targets: ["GHKitMeta"]),
-        // GitHub Actions workflows, runs, jobs, logs, artifacts, and deployment reviews.
+        // GitHub Actions workflows, runs, jobs, logs, artifacts, deployment reviews, and secrets.
         .library(name: "GHKitActions", targets: ["GHKitActions"]),
         // Check runs and check suites.
         .library(name: "GHKitChecks", targets: ["GHKitChecks"]),
