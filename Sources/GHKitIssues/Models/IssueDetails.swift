@@ -269,12 +269,17 @@ public enum SubIssuePosition: Sendable, Hashable {
 public struct IssueFieldVisibility: OpenEnum {
     public let rawValue: String
     public init(rawValue: String) { self.rawValue = rawValue }
+    /// Only the owner's people: an organization's members, or the user who owns the field. Repository
+    /// collaborators see it too. GitHub reports this as ``organizationMembersOnly`` on organization fields.
+    public static let restricted: Self = "restricted"
+    /// What GitHub returns for a restricted organization field. Send ``restricted`` instead; GitHub has deprecated
+    /// this as an input, and personal accounts don't accept it.
     public static let organizationMembersOnly: Self = "organization_members_only"
     /// Everyone who can see the issue.
     public static let all: Self = "all"
 }
 
-/// A custom field an organization adds to its issues, such as Priority (`issue-field`).
+/// A custom field an organization or user adds to their issues, such as Priority (`issue-field`, `user-issue-field`).
 public struct IssueField: Sendable, Hashable, Codable, Identifiable {
     /// A choice in a single- or multi-select field.
     public struct Option: Sendable, Hashable, Codable, Identifiable {
@@ -431,6 +436,32 @@ public struct IssueTypeInput: Sendable, Hashable, Encodable {
     enum CodingKeys: String, CodingKey {
         case name, description, color
         case isEnabled = "is_enabled"
+    }
+}
+
+// MARK: - Planning statuses
+
+/// The stage of work a planning status stands for.
+public struct PlanningStatusCategory: OpenEnum {
+    public let rawValue: String
+    public init(rawValue: String) { self.rawValue = rawValue }
+    public static let backlog: Self = "backlog"
+    public static let planned: Self = "planned"
+    public static let started: Self = "started"
+    public static let completed: Self = "completed"
+    public static let notPlanned: Self = "not_planned"
+    public static let duplicate: Self = "duplicate"
+}
+
+/// A step in a repository's issue workflow, such as Todo or In progress (`planning-status`).
+public struct PlanningStatus: Sendable, Hashable, Codable, Identifiable {
+    public var id: Int
+    /// The name people see. GitHub may change it, so compare ``id`` or ``category`` instead.
+    public var name: String
+    public var category: PlanningStatusCategory
+
+    enum CodingKeys: String, CodingKey {
+        case id, name, category
     }
 }
 

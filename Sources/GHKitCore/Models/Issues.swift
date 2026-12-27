@@ -162,7 +162,7 @@ public struct IssueTypeColor: OpenEnum {
     public static let purple: Self = "purple"
 }
 
-/// An organization's kind of issue, such as Bug or Feature (`issue-type`).
+/// A kind of issue an organization or user defines, such as Bug or Feature (`issue-type`).
 public struct IssueType: Sendable, Hashable, Codable, Identifiable {
     public var id: Int
     public var nodeID: String

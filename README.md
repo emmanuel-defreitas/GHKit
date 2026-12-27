@@ -6,7 +6,7 @@
   [![Swift 6.2+](https://img.shields.io/badge/Swift-6.2%2B-F05138?style=flat-square&logo=swift&logoColor=white)](https://swift.org)
   [![Platforms](https://img.shields.io/badge/platforms-iOS%2017%20%7C%20macOS%2014%20%7C%20tvOS%2017%20%7C%20watchOS%2010%20%7C%20visionOS%201-0d1117?style=flat-square)](#-requirements)
   [![SwiftPM](https://img.shields.io/badge/SwiftPM-compatible-FFB02E?style=flat-square)](#-installation)
-  [![API coverage](https://img.shields.io/badge/REST%20coverage-607%20%2F%201281-blue?style=flat-square)](TODO.md)
+  [![API coverage](https://img.shields.io/badge/REST%20coverage-655%20%2F%201281-blue?style=flat-square)](TODO.md)
   [![Milestone](https://img.shields.io/badge/milestone-2%20of%206-brightgreen?style=flat-square)](TODO.md#milestones)
   [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey?style=flat-square)](LICENSE)
   [![Documentation](https://img.shields.io/badge/docs-DocC-F05138?style=flat-square)](https://emmanuel-defreitas.github.io/GHKit/documentation/)
@@ -101,7 +101,7 @@ targets: [
 | `GHKitSearch` | `github.search`. |
 | `GHKitApps` | `github.apps`: GitHub App and OAuth app management. |
 | `GHKitMeta` | `github.meta`: service information, licenses, `.gitignore` templates, codes of conduct, emojis, Markdown rendering. |
-| `GHKitActions` | `github.actions`: GitHub Actions workflows, runs, jobs, logs, artifacts, and deployment reviews. |
+| `GHKitActions` | `github.actions`: GitHub Actions workflows, runs, jobs, logs, artifacts, deployment reviews, and secrets. |
 | `GHKitChecks` | `github.checks`: check runs, annotations, and check suites. |
 | `GHKitUI` | `GitHubSession`, `GitHubSignInView`, `DeviceCodeView`, and the `\.gitHubClient` environment value. |
 | `GHKitMCP` | `GitHubToolbox`: GitHub tools for a Model Context Protocol server. Adds the [MCP Swift SDK](https://github.com/modelcontextprotocol/swift-sdk). |

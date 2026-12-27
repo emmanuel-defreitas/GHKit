@@ -51,6 +51,26 @@ struct DomainAccessTests {
         #expect(GitHubDomain.checks.access(.write).permissions.map(\.description) == ["checks=write", "metadata=read"])
     }
 
+    @Test func userIssueSettingsAskForAccountAccess() {
+        let read = GitHubDomain.userIssueSettings.access(.read)
+        #expect(read.scopeList == [.readUser])
+        #expect(read.permissions.map(\.description) == ["user_issue_fields=read", "user_issue_types=read"])
+        let write = GitHubDomain.userIssueSettings.access(.write)
+        #expect(write.scopeList == [.user])
+        #expect(write.permissions.map(\.description) == ["user_issue_fields=write", "user_issue_types=write"])
+        // Working with issues alone doesn't ask for the account.
+        #expect(GitHubDomain.issues.access(.write).scopeList == [.repo])
+    }
+
+    @Test func actionsSecretsAskForSecretsAndEnvironments() {
+        let read = GitHubDomain.actionsSecrets.access(.read)
+        #expect(read.scopeList == [.repo])
+        #expect(read.permissions.map(\.description) == ["environments=read", "metadata=read", "secrets=read"])
+        let write = GitHubDomain.actionsSecrets.access(.write)
+        #expect(write.scopeList == [.repo])
+        #expect(write.permissions.map(\.description) == ["environments=write", "metadata=read", "secrets=write"])
+    }
+
     @Test func broaderScopesCoverNarrowerOnes() {
         let access = GitHubAccess(scopes: [.readOrg, .readProject, .publicRepo])
         #expect(access.missingScopes(granted: [.adminOrg, .project, .repo]).isEmpty)

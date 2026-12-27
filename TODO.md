@@ -1,17 +1,17 @@
 # GHKit API coverage
 
-Tracks every GitHub REST endpoint, plus the GraphQL-only features GHKit wraps. Generated from GitHub's [OpenAPI description](https://github.com/github/rest-api-description) (version 1.1.4) on 2026-11-16 by `Scripts/generate_todo.py`.
+Tracks every GitHub REST endpoint, plus the GraphQL-only features GHKit wraps. Generated from GitHub's [OpenAPI description](https://github.com/github/rest-api-description) (version 1.1.4) on 2026-12-26 by `Scripts/generate_todo.py`.
 
 **Legend:** ✅ done · 🚧 in progress · ⬜ to do · — nothing left to do · ~~struck~~ deprecated by GitHub
 
-**REST progress:** 655 of 1281 endpoints (51%); 655 of the 1243 GitHub hasn't deprecated (52%)
+**REST progress:** 674 of 1307 endpoints (51%); 674 of the 1269 GitHub hasn't deprecated (53%)
 
 ## Milestones
 
 | Milestone | Scope | Status |
 |---|---|---|
 | M1 | Authentication & Projects | ✅ Done |
-| M2 | Core resources: users, organizations, teams, repositories | 🚧 In progress |
+| M2 | Core resources: users, organizations, teams, repositories | ✅ Done |
 | M3 | Collaboration: issues, pull requests, search, activity | 🚧 In progress |
 | M4 | Automation: Actions, checks, packages, app webhooks | 🚧 In progress |
 | M5 | Security: code scanning, secret scanning, Dependabot | ⬜ Planned |
@@ -63,17 +63,17 @@ Totals leave out endpoints GitHub deprecated and ones deferred to another milest
 | [markdown](#markdown) | M2 | 2 | 2 |  | ✅ |
 | [meta](#meta) | M2 | 5 | 5 |  | ✅ |
 | [orgs](#orgs) | M2 | 99 | 99 | 17 | ✅ |
-| [repos](#repos) | M2 | 201 | 202 | 2 | 🚧 |
+| [repos](#repos) | M2 | 202 | 202 | 2 | ✅ |
 | [teams](#teams) | M2 | 16 | 16 | 16 | ✅ |
-| [users](#users) | M2 | 42 | 50 | 5 | 🚧 |
+| [users](#users) | M2 | 50 | 50 | 5 | ✅ |
 | [activity](#activity) | M3 | 34 | 34 |  | ✅ |
 | [gists](#gists) | M3 | 20 | 20 |  | ✅ |
 | [issues](#issues) | M3 | 66 | 66 |  | ✅ |
-| [pulls](#pulls) | M3 | 35 | 36 |  | 🚧 |
+| [pulls](#pulls) | M3 | 35 | 41 |  | 🚧 |
 | [reactions](#reactions) | M3 | 15 | 15 |  | ✅ |
 | [search](#search) | M3 | 7 | 7 |  | ✅ |
-| [actions](#actions) | M4 | 36 | 200 |  | 🚧 |
-| [agent-automations](#agent-automations) | M4 | 0 | 12 |  | ⬜ |
+| [actions](#actions) | M4 | 46 | 200 |  | 🚧 |
+| [agent-automations](#agent-automations) | M4 | 0 | 20 |  | ⬜ |
 | [agent-merge](#agent-merge) | M4 | 0 | 3 |  | ⬜ |
 | [agent-tasks](#agent-tasks) | M4 | 0 | 5 |  | ⬜ |
 | [agents](#agents) | M4 | 0 | 30 |  | ⬜ |
@@ -85,17 +85,17 @@ Totals leave out endpoints GitHub deprecated and ones deferred to another milest
 | [private-registries](#private-registries) | M4 | 0 | 6 |  | ⬜ |
 | [campaigns](#campaigns) | M5 | 0 | 5 |  | ⬜ |
 | [code-quality](#code-quality) | M5 | 0 | 4 |  | ⬜ |
-| [code-scanning](#code-scanning) | M5 | 0 | 25 |  | ⬜ |
+| [code-scanning](#code-scanning) | M5 | 0 | 26 |  | ⬜ |
 | [code-security](#code-security) | M5 | 0 | 20 |  | ⬜ |
 | [credentials](#credentials) | M5 | 0 | 1 |  | ⬜ |
-| [dependabot](#dependabot) | M5 | 0 | 27 |  | ⬜ |
+| [dependabot](#dependabot) | M5 | 0 | 30 |  | ⬜ |
 | [dependency-graph](#dependency-graph) | M5 | 0 | 4 | 1 | ⬜ |
-| [secret-scanning](#secret-scanning) | M5 | 0 | 17 |  | ⬜ |
+| [secret-scanning](#secret-scanning) | M5 | 0 | 23 |  | ⬜ |
 | [security-advisories](#security-advisories) | M5 | 0 | 14 |  | ⬜ |
 | [billing](#billing) | M6 | 0 | 13 |  | ⬜ |
 | [classroom](#classroom) | M6 | 0 | 0 | 6 | — |
 | [codespaces](#codespaces) | M6 | 0 | 45 | 3 | ⬜ |
-| [copilot](#copilot) | M6 | 0 | 44 |  | ⬜ |
+| [copilot](#copilot) | M6 | 0 | 47 |  | ⬜ |
 | [copilot-spaces](#copilot-spaces) | M6 | 0 | 28 |  | ⬜ |
 | [interactions](#interactions) | M6 | 0 | 16 |  | ⬜ |
 | [migrations](#migrations) | M6 | 0 | 14 | 8 | ⬜ |
@@ -375,7 +375,7 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 
 ### repos
 
-201/202 done · milestone M2 · not counted: 2 deferred
+202/202 done · milestone M2 · not counted: 2 deferred
 
 - [x] ✅ `GET /orgs/{org}/repos` — List organization repositories → `repositories.list(in:type:sort:ascending:perPage:)`
 - [x] ✅ `POST /orgs/{org}/repos` — Create an organization repository → `repositories.create(_:in:)`
@@ -522,7 +522,7 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 - [x] ✅ `GET /repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}` — Get the status of a GitHub Pages deployment → `repositories.pagesDeploymentState(id:in:_:)`
 - [x] ✅ `POST /repos/{owner}/{repo}/pages/deployments/{pages_deployment_id}/cancel` — Cancel a GitHub Pages deployment → `repositories.cancelPagesDeployment(id:in:_:)`
 - [x] ✅ `GET /repos/{owner}/{repo}/pages/health` — Get a DNS health check for GitHub Pages → `repositories.pagesHealthCheck(_:_:)`
-- [ ] `GET /repos/{owner}/{repo}/planning-statuses` — List planning statuses for a repository
+- [x] ✅ `GET /repos/{owner}/{repo}/planning-statuses` — List planning statuses for a repository → `issues.planningStatuses(_:_:)`
 - [x] ✅ `GET /repos/{owner}/{repo}/private-vulnerability-reporting` — Check if private vulnerability reporting is enabled for a repository → `repositories.privateVulnerabilityReportingEnabled(_:_:)`
 - [x] ✅ `PUT /repos/{owner}/{repo}/private-vulnerability-reporting` — Enable private vulnerability reporting for a repository → `repositories.setPrivateVulnerabilityReporting(enabled:in:_:)`
 - [x] ✅ `DELETE /repos/{owner}/{repo}/private-vulnerability-reporting` — Disable private vulnerability reporting for a repository → `repositories.setPrivateVulnerabilityReporting(enabled:in:_:)`
@@ -621,7 +621,7 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 
 ### users
 
-42/50 done · milestone M2 · not counted: 5 deferred
+50/50 done · milestone M2 · not counted: 5 deferred
 
 - [x] ✅ `GET /user` — Get the authenticated user → `github.users.authenticated()`, `github.verifyAuthentication()`
 - [x] ✅ `PATCH /user` — Update the authenticated user → `users.updateProfile(_:)`
@@ -642,14 +642,14 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 - [x] ✅ `POST /user/gpg_keys` — Create a GPG key for the authenticated user → `users.addGPGKey(armoredPublicKey:name:)`
 - [x] ✅ `GET /user/gpg_keys/{gpg_key_id}` — Get a GPG key for the authenticated user → `users.gpgKey(id:)`
 - [x] ✅ `DELETE /user/gpg_keys/{gpg_key_id}` — Delete a GPG key for the authenticated user → `users.deleteGPGKey(id:)`
-- [ ] `GET /user/issue-fields` — List issue fields
-- [ ] `POST /user/issue-fields` — Create an issue field
-- [ ] `PATCH /user/issue-fields/{issue_field_id}` — Update an issue field
-- [ ] `DELETE /user/issue-fields/{issue_field_id}` — Delete an issue field
-- [ ] `GET /user/issue-types` — List issue types
-- [ ] `POST /user/issue-types` — Create an issue type
-- [ ] `PUT /user/issue-types/{issue_type_id}` — Update an issue type
-- [ ] `DELETE /user/issue-types/{issue_type_id}` — Delete an issue type
+- [x] ✅ `GET /user/issue-fields` — List issue fields → `issues.fields()`
+- [x] ✅ `POST /user/issue-fields` — Create an issue field → `issues.createField(_:)`
+- [x] ✅ `PATCH /user/issue-fields/{issue_field_id}` — Update an issue field → `issues.updateField(id:_:)`
+- [x] ✅ `DELETE /user/issue-fields/{issue_field_id}` — Delete an issue field → `issues.deleteField(id:)`
+- [x] ✅ `GET /user/issue-types` — List issue types → `issues.types()`
+- [x] ✅ `POST /user/issue-types` — Create an issue type → `issues.createType(_:)`
+- [x] ✅ `PUT /user/issue-types/{issue_type_id}` — Update an issue type → `issues.updateType(id:_:)`
+- [x] ✅ `DELETE /user/issue-types/{issue_type_id}` — Delete an issue type → `issues.deleteType(id:)`
 - [x] ✅ `GET /user/keys` — List public SSH keys for the authenticated user → `users.sshKeys()`
 - [x] ✅ `POST /user/keys` — Create a public SSH key for the authenticated user → `users.addSSHKey(_:title:)`
 - [x] ✅ `GET /user/keys/{key_id}` — Get a public SSH key for the authenticated user → `users.sshKey(id:)`
@@ -816,7 +816,7 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 
 ### pulls
 
-35/36 done · milestone M3
+35/41 done · milestone M3
 
 - [x] ✅ `GET /repos/{owner}/{repo}/pulls` — List pull requests → `pullRequests.list(_:_:state:head:base:sort:ascending:perPage:)`
 - [x] ✅ `POST /repos/{owner}/{repo}/pulls` — Create a pull request → `pullRequests.create(_:in:_:)`
@@ -826,6 +826,11 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 - [x] ✅ `DELETE /repos/{owner}/{repo}/pulls/comments/{comment_id}` — Delete a review comment for a pull request → `pullRequests.deleteReviewComment(id:in:_:)`
 - [x] ✅ `GET /repos/{owner}/{repo}/pulls/{pull_number}` — Get a pull request → `pullRequests.pullRequest(_:in:_:)` / `diff(_:in:_:format:)`
 - [x] ✅ `PATCH /repos/{owner}/{repo}/pulls/{pull_number}` — Update a pull request → `pullRequests.update(_:in:_:_:)`, `close(_:in:_:)`, `reopen(_:in:_:)`
+- [ ] `GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts` — List pull request artifacts
+- [ ] `GET /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}` — Get a pull request artifact
+- [ ] `PUT /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}` — Create or update a pull request artifact
+- [ ] `PATCH /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}` — Update a pull request artifact
+- [ ] `DELETE /repos/{owner}/{repo}/pulls/{pull_number}/artifacts/{identifier}` — Delete a pull request artifact
 - [x] ✅ `GET /repos/{owner}/{repo}/pulls/{pull_number}/comments` — List review comments on a pull request → `pullRequests.reviewComments(on:in:_:sort:ascending:updatedSince:perPage:)`
 - [x] ✅ `POST /repos/{owner}/{repo}/pulls/{pull_number}/comments` — Create a review comment for a pull request → `pullRequests.createReviewComment(_:on:in:_:)`
 - [x] ✅ `POST /repos/{owner}/{repo}/pulls/{pull_number}/comments/{comment_id}/replies` — Create a reply for a review comment → `pullRequests.replyToReviewComment(id:on:in:_:body:)`
@@ -889,7 +894,7 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 
 ### actions
 
-36/200 done · milestone M4
+46/200 done · milestone M4
 
 - [ ] `GET /enterprises/{enterprise}/actions/cache/retention-limit` — Get GitHub Actions cache retention limit for an enterprise
 - [ ] `PUT /enterprises/{enterprise}/actions/cache/retention-limit` — Set GitHub Actions cache retention limit for an enterprise
@@ -1064,11 +1069,11 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 - [x] ✅ `POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun` — Re-run a workflow → `actions.rerun(id:in:_:failedJobsOnly:debugLogging:)`
 - [x] ✅ `POST /repos/{owner}/{repo}/actions/runs/{run_id}/rerun-failed-jobs` — Re-run failed jobs from a workflow run → `actions.rerun(id:in:_:failedJobsOnly:debugLogging:)` with `failedJobsOnly: true`
 - [x] ✅ `GET /repos/{owner}/{repo}/actions/runs/{run_id}/timing` — Get workflow run usage → `actions.runUsage(id:in:_:)`
-- [ ] `GET /repos/{owner}/{repo}/actions/secrets` — List repository secrets
-- [ ] `GET /repos/{owner}/{repo}/actions/secrets/public-key` — Get a repository public key
-- [ ] `GET /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Get a repository secret
-- [ ] `PUT /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Create or update a repository secret
-- [ ] `DELETE /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Delete a repository secret
+- [x] ✅ `GET /repos/{owner}/{repo}/actions/secrets` — List repository secrets → `actions.secrets(_:_:perPage:)`
+- [x] ✅ `GET /repos/{owner}/{repo}/actions/secrets/public-key` — Get a repository public key → `actions.secretsPublicKey(_:_:)`
+- [x] ✅ `GET /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Get a repository secret → `actions.secret(_:in:_:)`
+- [x] ✅ `PUT /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Create or update a repository secret → `actions.setSecret(_:to:in:_:)`
+- [x] ✅ `DELETE /repos/{owner}/{repo}/actions/secrets/{secret_name}` — Delete a repository secret → `actions.deleteSecret(_:in:_:)`
 - [ ] `GET /repos/{owner}/{repo}/actions/variables` — List repository variables
 - [ ] `POST /repos/{owner}/{repo}/actions/variables` — Create a repository variable
 - [ ] `GET /repos/{owner}/{repo}/actions/variables/{name}` — Get a repository variable
@@ -1081,11 +1086,11 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 - [x] ✅ `PUT /repos/{owner}/{repo}/actions/workflows/{workflow_id}/enable` — Enable a workflow → `actions.enableWorkflow(_:in:_:)`
 - [x] ✅ `GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/runs` — List workflow runs for a workflow → `actions.runs(of:in:_:matching:perPage:)`
 - [x] ✅ `GET /repos/{owner}/{repo}/actions/workflows/{workflow_id}/timing` — Get workflow usage → `actions.workflowUsage(_:in:_:)`
-- [ ] `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets` — List environment secrets
-- [ ] `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key` — Get an environment public key
-- [ ] `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Get an environment secret
-- [ ] `PUT /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Create or update an environment secret
-- [ ] `DELETE /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Delete an environment secret
+- [x] ✅ `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets` — List environment secrets → `actions.secrets(ofEnvironment:in:_:perPage:)`
+- [x] ✅ `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/public-key` — Get an environment public key → `actions.secretsPublicKey(ofEnvironment:in:_:)`
+- [x] ✅ `GET /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Get an environment secret → `actions.secret(_:ofEnvironment:in:_:)`
+- [x] ✅ `PUT /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Create or update an environment secret → `actions.setSecret(_:to:ofEnvironment:in:_:)`
+- [x] ✅ `DELETE /repos/{owner}/{repo}/environments/{environment_name}/secrets/{secret_name}` — Delete an environment secret → `actions.deleteSecret(_:ofEnvironment:in:_:)`
 - [ ] `GET /repos/{owner}/{repo}/environments/{environment_name}/variables` — List environment variables
 - [ ] `POST /repos/{owner}/{repo}/environments/{environment_name}/variables` — Create an environment variable
 - [ ] `GET /repos/{owner}/{repo}/environments/{environment_name}/variables/{name}` — Get an environment variable
@@ -1094,18 +1099,26 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 
 ### agent-automations
 
-0/12 done · milestone M4
+0/20 done · milestone M4
 
 - [ ] `GET /agents/automations` — List automations for user
+- [ ] `GET /agents/repos/{owner}/{repo}/automation-tags` — List automation tags in a repository
+- [ ] `POST /agents/repos/{owner}/{repo}/automation-tags` — Create an automation tag in a repository
+- [ ] `GET /agents/repos/{owner}/{repo}/automation-tags/{tag_id}` — Get an automation tag in a repository
+- [ ] `PATCH /agents/repos/{owner}/{repo}/automation-tags/{tag_id}` — Update an automation tag in a repository
+- [ ] `DELETE /agents/repos/{owner}/{repo}/automation-tags/{tag_id}` — Delete an automation tag in a repository
 - [ ] `GET /agents/repos/{owner}/{repo}/automations` — List automations for a repository
 - [ ] `POST /agents/repos/{owner}/{repo}/automations` — Create an automation for a repository
 - [ ] `GET /agents/repos/{owner}/{repo}/automations/available-tools` — List available automation tools for a repository
 - [ ] `GET /agents/repos/{owner}/{repo}/automations/available-triggers` — List available automation triggers for a repository
+- [ ] `GET /agents/repos/{owner}/{repo}/automations/configuration` — Get repository automation configuration
 - [ ] `GET /agents/repos/{owner}/{repo}/automations/{automation_id}` — Get an automation
 - [ ] `PATCH /agents/repos/{owner}/{repo}/automations/{automation_id}` — Update an automation
 - [ ] `DELETE /agents/repos/{owner}/{repo}/automations/{automation_id}` — Delete an automation
 - [ ] `GET /agents/repos/{owner}/{repo}/automations/{automation_id}/revisions` — List revisions for an automation
 - [ ] `GET /agents/repos/{owner}/{repo}/automations/{automation_id}/revisions/{revision_id}` — Get an automation revision
+- [ ] `PUT /agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}` — Attach an automation tag
+- [ ] `DELETE /agents/repos/{owner}/{repo}/automations/{automation_id}/tags/{tag_id}` — Detach an automation tag
 - [ ] `GET /agents/repos/{owner}/{repo}/automations/{automation_id}/tasks` — List tasks for an automation in a repository
 - [ ] `POST /agents/repos/{owner}/{repo}/automations/{automation_id}/tasks` — Run an automation
 
@@ -1309,11 +1322,12 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 
 ### code-scanning
 
-0/25 done · milestone M5
+0/26 done · milestone M5
 
 - [ ] `GET /orgs/{org}/code-scanning/ai-scan` — Get the AI Scan setting for an organization
 - [ ] `PATCH /orgs/{org}/code-scanning/ai-scan` — Update the AI Scan setting for an organization
 - [ ] `GET /orgs/{org}/code-scanning/alerts` — List code scanning alerts for an organization
+- [ ] `POST /repos/{owner}/{repo}/code-scanning/agentic-autofixes` — Send code scanning alerts to agentic autofix
 - [ ] `GET /repos/{owner}/{repo}/code-scanning/ai-scan` — Get AI Scan enablement for a repository
 - [ ] `PATCH /repos/{owner}/{repo}/code-scanning/ai-scan` — Update AI Scan enablement for a repository
 - [ ] `GET /repos/{owner}/{repo}/code-scanning/alerts` — List code scanning alerts for a repository
@@ -1370,7 +1384,7 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 
 ### dependabot
 
-0/27 done · milestone M5
+0/30 done · milestone M5
 
 - [ ] `GET /enterprises/{enterprise}/dependabot/alerts` — List Dependabot alerts for an enterprise
 - [ ] `GET /enterprises/{enterprise}/dependabot/repository-access` — Lists the repositories Dependabot can access in an enterprise
@@ -1399,6 +1413,9 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 - [ ] `GET /repos/{owner}/{repo}/dependabot/secrets/{secret_name}` — Get a repository secret
 - [ ] `PUT /repos/{owner}/{repo}/dependabot/secrets/{secret_name}` — Create or update a repository secret
 - [ ] `DELETE /repos/{owner}/{repo}/dependabot/secrets/{secret_name}` — Delete a repository secret
+- [ ] `POST /repos/{owner}/{repo}/dependabot/updates` — Trigger a Dependabot version update
+- [ ] `POST /repos/{owner}/{repo}/dependabot/updates/multi-ecosystem-groups/{group_name}` — Trigger Dependabot version updates for a multi-ecosystem group
+- [ ] `GET /repos/{owner}/{repo}/dependabot/updates/{update_job_id}` — Get a Dependabot version update job
 
 ### dependency-graph
 
@@ -1412,12 +1429,15 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 
 ### secret-scanning
 
-0/17 done · milestone M5
+0/23 done · milestone M5
 
 - [ ] `GET /orgs/{org}/secret-scanning/alerts` — List secret scanning alerts for an organization
 - [ ] `GET /orgs/{org}/secret-scanning/custom-patterns` — List organization custom patterns
 - [ ] `POST /orgs/{org}/secret-scanning/custom-patterns` — Bulk create organization custom patterns
 - [ ] `DELETE /orgs/{org}/secret-scanning/custom-patterns` — Bulk delete organization custom patterns
+- [ ] `POST /orgs/{org}/secret-scanning/custom-patterns/dry-runs` — Bulk dry run organization custom patterns
+- [ ] `GET /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}` — Get bulk dry run status for organization custom patterns
+- [ ] `DELETE /orgs/{org}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}` — Cancel bulk dry run for organization custom patterns
 - [ ] `PATCH /orgs/{org}/secret-scanning/custom-patterns/{pattern_id}` — Update an organization custom pattern
 - [ ] `GET /orgs/{org}/secret-scanning/pattern-configurations` — List organization pattern configurations
 - [ ] `PATCH /orgs/{org}/secret-scanning/pattern-configurations` — Update organization pattern configurations
@@ -1428,6 +1448,9 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 - [ ] `GET /repos/{owner}/{repo}/secret-scanning/custom-patterns` — List repository custom patterns
 - [ ] `POST /repos/{owner}/{repo}/secret-scanning/custom-patterns` — Bulk create repository custom patterns
 - [ ] `DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns` — Bulk delete repository custom patterns
+- [ ] `POST /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs` — Bulk dry run repository custom patterns
+- [ ] `GET /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}` — Get bulk dry run status for repository custom patterns
+- [ ] `DELETE /repos/{owner}/{repo}/secret-scanning/custom-patterns/dry-runs/{dry_run_id}` — Cancel bulk dry run for repository custom patterns
 - [ ] `PATCH /repos/{owner}/{repo}/secret-scanning/custom-patterns/{pattern_id}` — Update a repository custom pattern
 - [ ] `POST /repos/{owner}/{repo}/secret-scanning/push-protection-bypasses` — Create a push protection bypass
 - [ ] `GET /repos/{owner}/{repo}/secret-scanning/scan-history` — Get secret scanning scan history for a repository
@@ -1535,7 +1558,7 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 
 ### copilot
 
-0/44 done · milestone M6
+0/47 done · milestone M6
 
 - [ ] `GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-1-day` — Get Copilot enterprise usage metrics for a specific day
 - [ ] `GET /enterprises/{enterprise}/copilot/metrics/reports/enterprise-28-day/latest` — Get Copilot enterprise usage metrics
@@ -1548,6 +1571,9 @@ GitHub offers these only through GraphQL. GHKit wraps them behind the same `Proj
 - [ ] `PUT /enterprises/{enterprise}/copilot/policies/coding_agent` — Set the coding agent policy for an enterprise
 - [ ] `POST /enterprises/{enterprise}/copilot/policies/coding_agent/organizations` — Add organizations to the enterprise coding agent policy
 - [ ] `DELETE /enterprises/{enterprise}/copilot/policies/coding_agent/organizations` — Remove organizations from the enterprise coding agent policy
+- [ ] `PUT /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud` — Set the Copilot in the cloud policy for an enterprise
+- [ ] `POST /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations` — Add organizations to the enterprise Copilot in the cloud policy
+- [ ] `DELETE /enterprises/{enterprise}/copilot/policies/copilot_in_the_cloud/organizations` — Remove organizations from the enterprise Copilot in the cloud policy
 - [ ] `GET /orgs/{org}/copilot/billing` — Get Copilot seat information and settings for an organization
 - [ ] `GET /orgs/{org}/copilot/billing/seats` — List all Copilot seat assignments for an organization
 - [ ] `POST /orgs/{org}/copilot/billing/selected_teams` — Add teams to the Copilot subscription for an organization
